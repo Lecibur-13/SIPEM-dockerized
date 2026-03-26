@@ -1,0 +1,213 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Dev: Iniciar modo desarrollo (dev-init)",
+            "type": "shell",
+            "command": ".\\scripts\\dev-init.bat",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated", "focus": true }
+        },
+        {
+            "label": "Dev: Compilar rapido - auditoria",
+            "type": "shell",
+            "command": ".\\scripts\\dev-compile.bat auditoria",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Dev: Compilar rapido - cem",
+            "type": "shell",
+            "command": ".\\scripts\\dev-compile.bat cem",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Dev: Compilar rapido - umf",
+            "type": "shell",
+            "command": ".\\scripts\\dev-compile.bat umf",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Dev: Compilar rapido - seceisset",
+            "type": "shell",
+            "command": ".\\scripts\\dev-compile.bat seceisset",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Dev: Compilar rapido - todos",
+            "type": "shell",
+            "command": ".\\scripts\\dev-compile.bat all",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Dev: Stop Tomcat dev",
+            "type": "shell",
+            "command": "docker-compose -f docker/docker-compose.dev.yml stop",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Dev: Logs Tomcat dev",
+            "type": "shell",
+            "command": "docker-compose -f docker/docker-compose.dev.yml logs -f",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+            "isBackground": true
+        },
+        {
+            "label": "Maven: Build All Projects",
+            "type": "shell",
+            "command": ".\\scripts\\build-all.bat",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Maven: Build Current Project",
+            "type": "shell",
+            "command": "mvn clean package -DskipTests",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Maven: Build sipem_auditoria_medica",
+            "type": "shell",
+            "command": ".\\scripts\\build-project.bat sipem_auditoria_medica",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Maven: Build trabajo_social_cem",
+            "type": "shell",
+            "command": ".\\scripts\\build-project.bat trabajo_social_cem",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Maven: Build trabajo_social_umf",
+            "type": "shell",
+            "command": ".\\scripts\\build-project.bat trabajo_social_umf",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Maven: Build seceisset",
+            "type": "shell",
+            "command": ".\\scripts\\build-project.bat seceisset",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Docker: Start Tomcat",
+            "type": "shell",
+            "command": ".\\scripts\\start-tomcat.bat",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Docker: Stop Tomcat",
+            "type": "shell",
+            "command": "docker-compose -f docker/docker-compose.yml stop",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Docker: Restart Tomcat",
+            "type": "shell",
+            "command": "docker-compose -f docker/docker-compose.yml restart",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Docker: View Logs",
+            "type": "shell",
+            "command": "docker-compose -f docker/docker-compose.yml logs -f",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "isBackground": true
+        },
+        {
+            "label": "Deploy All",
+            "type": "shell",
+            "command": ".\\scripts\\deploy.bat",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": "build",
+            "dependsOn": "Maven: Build All Projects",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        }
+    ]
+}

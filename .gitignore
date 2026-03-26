@@ -1,0 +1,57 @@
+# Directorios de build
+bin/
+build/
+target/
+*.class
+
+# Archivos de Eclipse
+.classpath
+.project
+.settings/
+.metadata/
+
+# Archivos de IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Archivos de Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Logs
+*.log
+logs/
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Deployments (artefactos compilados)
+deployments/*
+!deployments/.gitkeep
+
+# Librerías locales (cada dev debe copiar sipem.jar)
+libs/*
+!libs/.gitkeep
+
+# Configuración de Tomcat con credenciales locales
+docker/context.xml
+
+# Variables de entorno locales
+.env
+.env.local
+.env.*.local
+
+# Asistentes AI
+.claude/
+CLAUDE.md
+.cursor/

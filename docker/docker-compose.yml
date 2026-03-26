@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  tomcat:
+    build:
+      context: .
+      dockerfile: Dockerfile.tomcat
+    # image: tomcat:9-jdk8  # Descomentar si no usas Dockerfile personalizado
+    container_name: sipem-tomcat
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../deployments:/usr/local/tomcat/webapps
+      - ./context.xml:/usr/local/tomcat/conf/context.xml:ro
+    environment:
+      - CATALINA_OPTS=-Xmx1024m -Xms512m
+      # Nota: Los DataSources están configurados directamente en context.xml
+      # con múltiples conexiones Oracle y SQL Server hardcodeadas
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+

@@ -1,0 +1,35 @@
+{
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "files.exclude": {
+        "**/.classpath": true,
+        "**/.project": true,
+        "**/.settings": true,
+        "**/bin": true,
+        "**/build": true,
+        "**/target": true,
+        "**/.metadata": true
+    },
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/bin": true,
+        "**/build": true,
+        "**/target": true,
+        "**/.metadata": true,
+        "**/deployments": true
+    },
+    "files.watcherExclude": {
+        "**/target/**": true,
+        "**/bin/**": true,
+        "**/build/**": true,
+        "**/.metadata/**": true,
+        "**/deployments/**": true
+    },
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "maven.executable.path": "",
+    "maven.terminal.useJavaHome": true,
+    "maven.terminal.customEnv": [],
+    "maven.view": "hierarchical"
+}
+

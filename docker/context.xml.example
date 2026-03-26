@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuración de DataSources para Oracle y SQL Server.
+  
+  INSTRUCCIONES:
+  1. Copia este archivo como context.xml:   copy context.xml.example context.xml
+  2. Edita context.xml con tus credenciales reales
+  3. context.xml está en .gitignore y NO se sube al repositorio
+  
+  DataSources configurados:
+  - jdbc/dbamedica: Oracle (Auditoría Médica)
+  - jdbc/isset: Oracle (ISSET)
+  - jdbc/dbtrab_soc: Oracle (Trabajo Social)
+  - jdbc/farmaciaumf: Oracle (Farmacia UMF)
+  - comp/env/jdbc/farmaciaumf: Oracle (Farmacia UMF local)
+  - jdbc/admusuarios: Oracle (Admin Usuarios)
+  - jdbc/INFOISSET: SQL Server (Info ISSET)
+-->
+<Context reloadable="true">
+    <!-- Oracle - PSIPEM -->
+    <Resource auth="Container" driverClassName="oracle.jdbc.OracleDriver" logAbandoned="true" maxActive="100" maxIdle="30" maxWait="10000" name="jdbc/dbamedica" password="TU_PASSWORD" removeAbandoned="true" removeAbandonedTimeout="30" type="javax.sql.DataSource" url="jdbc:oracle:thin:@TU_HOST:1521:TU_SID" username="TU_USUARIO" validationQuery="select 1 from dual"/>
+    <Resource auth="Container" driverClassName="oracle.jdbc.OracleDriver" logAbandoned="true" maxActive="100" maxIdle="30" maxWait="10000" name="jdbc/isset" password="TU_PASSWORD" removeAbandoned="true" removeAbandonedTimeout="30" type="javax.sql.DataSource" url="jdbc:oracle:thin:@TU_HOST:1521:TU_SID" username="TU_USUARIO" validationQuery="select 1 from dual"/>
+
+    <Resource auth="Container" driverClassName="oracle.jdbc.OracleDriver" logAbandoned="true" maxActive="100" maxIdle="30" maxWait="10000" name="jdbc/dbtrab_soc" password="TU_PASSWORD" removeAbandoned="true" removeAbandonedTimeout="30" type="javax.sql.DataSource" url="jdbc:oracle:thin:@TU_HOST:1521:TU_SID" username="TU_USUARIO" validationQuery="select 1 from dual"/>
+
+    <Resource auth="Container" driverClassName="oracle.jdbc.OracleDriver" logAbandoned="true" maxActive="100" maxIdle="30" maxWait="10000" name="comp/env/jdbc/farmaciaumf" password="TU_PASSWORD" removeAbandoned="true" removeAbandonedTimeout="300" type="javax.sql.DataSource" url="jdbc:oracle:thin:@TU_HOST_LOCAL:1521:TU_SID_LOCAL" username="TU_USUARIO" validationQuery="select 1 from dual"/>
+
+    <Resource auth="Container" driverClassName="oracle.jdbc.OracleDriver" logAbandoned="true" maxActive="100" maxIdle="30" maxWait="10000" name="jdbc/farmaciaumf" password="TU_PASSWORD" removeAbandoned="true" removeAbandonedTimeout="300" type="javax.sql.DataSource" url="jdbc:oracle:thin:@TU_HOST:1521:TU_SID" username="TU_USUARIO" validationQuery="select 1 from dual"/>
+  
+    <Resource auth="Container" driverClassName="oracle.jdbc.OracleDriver" logAbandoned="true" maxIdle="10" maxTotal="50" maxWaitMillis="10000" name="jdbc/admusuarios" password="TU_PASSWORD" removeAbandonedOnBorrow="true" removeAbandonedTimeout="60" type="javax.sql.DataSource" url="jdbc:oracle:thin:@TU_HOST_LOCAL:1521:TU_SID_LOCAL" username="TU_USUARIO" validationQuery="select 1 from dual"/>
+
+    <!-- SQL Server -->
+    <Resource auth="Container" driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver" maxActive="100" maxIdle="100" maxWait="5000" name="jdbc/INFOISSET" password="TU_PASSWORD_SQLSERVER" type="javax.sql.DataSource" url="jdbc:sqlserver://TU_HOST_SQLSERVER:1433;databaseName=infoisset" username="TU_USUARIO_SQLSERVER" validationQuery="select 1 from dual"/>
+		
+    <!-- Parámetros de aplicación -->
+    <Parameter description="Ruta base de la API node para Historia Clinica Covid" name="rutaAPI" override="false" value="http://localhost:5000"/>
+    <Parameter description="ID del centro medico" name="id_centro_medico" override="false" value="1"/>
+    <Parameter description="Ruta base de la API node para Cita por Referencia" name="rutaAPITS" override="false" value="http://localhost:9005"/>
+    <Parameter description="Api de medicamentos 2025 para el envio de recetas" name="host_Med2025" override="false" value="http://localhost:3000"/>
+    <Parameter description="apikey de Api de medicamentos 2025" name="key-konga" override="false" value="api-key"/>
+    <Parameter description="ID del ambiente SIA" name="id_ambiente" value="IST" override="false" />
+    <Parameter description="ID sociedad SIA" name="id_sociedad" value="000001" override="false" />
+    <Parameter description="Vista de medicamentos SIA" name="vm_sia" value="VIEW_MEDICAMENTOS" override="false"/>
+
+    <!-- Variables DICOM/ORTHANC para seceisset -->
+    <Parameter description="IP y puerto de la instancia ORTHANC" name="host_orthanc" override="false" value="http://TU_HOST_ORTHANC:8042"/>
+    <Parameter description="Usuario y contraseña de la instancia ORTHANC" name="credentials_orthanc" override="false" value="orthanc:orthanc"/>
+	
+</Context>

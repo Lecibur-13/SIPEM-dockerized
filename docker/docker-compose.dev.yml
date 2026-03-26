@@ -1,0 +1,59 @@
+# Modo DESARROLLO - Hot reload sin recompilar WAR completo
+#
+# Cómo funciona:
+#   - Los directorios fuente (WebContent / src/main/webapp) se montan DIRECTO en Tomcat
+#   - target/classes se monta como WEB-INF/classes → basta con "mvn compile" para Java
+#   - target/dependency se monta como WEB-INF/lib → solo se regenera si cambia el pom.xml
+#   - Tomcat detecta cambios en clases automáticamente (reloadable=true en context.dev.xml)
+#
+# Resultado:
+#   - JSP / HTML / CSS / JS : cambio visible al refrescar el navegador (0 segundos)
+#   - Java                  : mvn compile → Tomcat recarga solo en ~10 segundos
+#
+# ANTES de usar por primera vez: ejecutar scripts\dev-init.bat
+# Para compilar Java rápido   : ejecutar scripts\dev-compile.bat [proyecto]
+#
+# NOTA: Requiere variable SIPEM_BASE_DIR definida en .env
+
+services:
+  tomcat:
+    build:
+      context: .
+      dockerfile: Dockerfile.tomcat
+    container_name: sipem-tomcat-dev
+    ports:
+      - "8080:8080"
+      - "8000:8000"   # Puerto JPDA para debug remoto (Attach to Tomcat Docker en launch.json)
+    volumes:
+      - ./context.xml:/usr/local/tomcat/conf/context.xml:ro
+
+      # --- sipem_auditoria_medica ---
+      - ${SIPEM_BASE_DIR}/sipem_auditoria_medica/WebContent:/usr/local/tomcat/webapps/sipem_auditoria_medica
+      - ${SIPEM_BASE_DIR}/sipem_auditoria_medica/target/classes:/usr/local/tomcat/webapps/sipem_auditoria_medica/WEB-INF/classes
+      - ${SIPEM_BASE_DIR}/sipem_auditoria_medica/target/dependency:/usr/local/tomcat/webapps/sipem_auditoria_medica/WEB-INF/lib
+
+      # --- trabajo_social_cem ---
+      - ${SIPEM_BASE_DIR}/trabajo_social_cem/WebContent:/usr/local/tomcat/webapps/trabajo_social_cem
+      - ${SIPEM_BASE_DIR}/trabajo_social_cem/target/classes:/usr/local/tomcat/webapps/trabajo_social_cem/WEB-INF/classes
+      - ${SIPEM_BASE_DIR}/trabajo_social_cem/target/dependency:/usr/local/tomcat/webapps/trabajo_social_cem/WEB-INF/lib
+
+      # --- trabajo_social_umf ---
+      - ${SIPEM_BASE_DIR}/trabajo_social_umf/WebContent:/usr/local/tomcat/webapps/trabajo_social_umf
+      - ${SIPEM_BASE_DIR}/trabajo_social_umf/target/classes:/usr/local/tomcat/webapps/trabajo_social_umf/WEB-INF/classes
+      - ${SIPEM_BASE_DIR}/trabajo_social_umf/target/dependency:/usr/local/tomcat/webapps/trabajo_social_umf/WEB-INF/lib
+
+      # --- seceisset ---
+      - ${SIPEM_BASE_DIR}/seceisset/WebContent:/usr/local/tomcat/webapps/seceisset
+      - ${SIPEM_BASE_DIR}/seceisset/target/classes:/usr/local/tomcat/webapps/seceisset/WEB-INF/classes
+      - ${SIPEM_BASE_DIR}/seceisset/target/dependency:/usr/local/tomcat/webapps/seceisset/WEB-INF/lib
+
+    environment:
+      # Habilita JPDA (debug remoto) + misma memoria que producción
+      - CATALINA_OPTS=-Xmx1024m -Xms512m -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8000
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
